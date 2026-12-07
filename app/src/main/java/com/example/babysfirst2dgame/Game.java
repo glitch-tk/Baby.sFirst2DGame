@@ -109,6 +109,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     public void update() {
         //Update game state
         joystick.update();
-        player.update();
+        player.update(joystick);
     }
 }
