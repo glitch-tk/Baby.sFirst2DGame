@@ -17,8 +17,8 @@ public class Joystick {
     private final int outerCircleCenterPositionX;
     private double joystickCenterToTouchDistance;
     private boolean isPressed;
-    private double actuatorX;
-    private double actuatorY;
+    private static double actuatorX;
+    private static double actuatorY;
 
     public Joystick(int centerPositionX, int centerPositionY, int outerCircleRadius, int innerCircleRadius) {
         // Outer and Inner circle make up the joystick
@@ -91,11 +91,11 @@ public class Joystick {
         actuatorY = 0.0;
     }
 
-    public double getActuatorX() {
+    public static double getActuatorX() {
         return actuatorX;
     }
 
-    public double getActuatorY() {
+    public static double getActuatorY() {
         return actuatorY;
     }
 }

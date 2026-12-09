@@ -6,33 +6,24 @@ import android.graphics.Paint;
 
 import androidx.core.content.ContextCompat;
 
-public class Player {
-    private static final double SPEED_PIXELS_PER_SECOND = 420.00;
+/**
+ * Player is the main character of the game, which the user can control with a touch joystick.
+ * The player class is an extension of a Circle which is an extension of a GameObject.
+ */
+
+
+public class Player extends Circle {
+    private static final double SPEED_PIXELS_PER_SECOND = 420.420;
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
-    private double positionX;
-    private double positionY;
-    private double radius;
-    private Paint paint;
-    private double velocityX;
-    private double velocityY;
 
     public Player(Context context, double positionX, double positionY, double radius){
-        this.positionX = positionX;
-        this.positionY = positionY;
-        this.radius = radius;
-
-        paint = new Paint();
-        int color = ContextCompat.getColor(context,R.color.player);
-        paint.setColor(color);
+        super(ContextCompat.getColor(context,R.color.player), positionX, positionY, radius);
     }
 
-    public void draw(Canvas canvas) {
-        canvas.drawCircle((float) positionX, (float) positionY,(float) radius, paint);
-    }
 
-    public void update(Joystick joystick) {
-        velocityX = joystick.getActuatorX()*MAX_SPEED;
-        velocityY = joystick.getActuatorY()*MAX_SPEED;
+    public void update() {
+        velocityX = Joystick.getActuatorX()*MAX_SPEED;
+        velocityY = Joystick.getActuatorY()*MAX_SPEED;
 
         positionX += velocityX;
         positionY += velocityY;
