@@ -22,9 +22,11 @@ public class Player extends Circle {
 
 
     public void update() {
+        //Update velocity based on actuator of joystick
         velocityX = Joystick.getActuatorX()*MAX_SPEED;
         velocityY = Joystick.getActuatorY()*MAX_SPEED;
 
+        //Update position
         positionX += velocityX;
         positionY += velocityY;
     }

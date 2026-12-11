@@ -1,22 +1,24 @@
 package com.example.babysfirst2dgame;
 
-import android.content.Context;
+
 import android.graphics.Canvas;
 import android.graphics.Paint;
-
-import androidx.core.content.ContextCompat;
 
 public abstract class Circle extends GameObject {
 
     protected double radius;
     protected Paint paint;
 
-
+    /**
+     * Circle is an abstract class which implements a draw method from GameObject for drawing
+     * the object as a circle
+     */
     public Circle(int color, double positionX, double positionY, double radius) {
         super(positionX, positionY);
 
         this.radius = radius;
 
+        //set colors of circle
         paint = new Paint();
         paint.setColor(color);
     }
