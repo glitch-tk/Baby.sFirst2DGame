@@ -16,9 +16,9 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
 public class Game extends SurfaceView implements SurfaceHolder.Callback {
-    private final Player player;
-    private final Joystick joystick;
-    private final Enemy enemy;
+    private final object.Player player;
+    private final object.Joystick joystick;
+    private final object.Enemy enemy;
     private GameLoop gameLoop;
     private Context context;
 
@@ -34,9 +34,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
         //initialize game objects
-        joystick = new Joystick(275, 750, 70, 40);
-        player = new Player(getContext(), 2*500, 500, 30);
-        enemy = new Enemy();
+        joystick = new object.Joystick(275, 750, 70, 40);
+        player = new object.Player(getContext(), 2*500, 500, 30);
+        enemy = new object.Enemy(getContext(), player, 4*500, 100, 30);
         setFocusable(true);
     }
 
@@ -87,6 +87,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         joystick.draw(canvas);
         player.draw(canvas);
+        enemy.draw(canvas);
     }
 
     public void drawUPS(Canvas canvas) {
@@ -111,5 +112,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         //Update game state
         joystick.update();
         player.update();
+        enemy.update();
     }
 }

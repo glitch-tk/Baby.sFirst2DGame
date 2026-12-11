@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="magenta">#FD3DB5</color>
     <color name="player">#FD3DB5</color>
+    <color name="enemy">#1E21E9</color>
 </resources>
