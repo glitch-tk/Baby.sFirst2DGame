@@ -4,8 +4,8 @@ import android.graphics.Canvas;
 import android.view.Surface;
 import android.view.SurfaceHolder;
 
-class GameLoop extends Thread{
-    public static final double MAX_UPS = 60.0;
+public class GameLoop extends Thread{
+    public static final double MAX_UPS = 50.0;
     private static final double UPS_PERIOD = 1E+3 / MAX_UPS;
 
     private Game game;
