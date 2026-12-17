@@ -15,17 +15,22 @@ import android.view.SurfaceView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
+import com.example.babysfirst2dgame.object.Circle;
+import com.example.babysfirst2dgame.object.Enemy;
+import com.example.babysfirst2dgame.object.Joystick;
+import com.example.babysfirst2dgame.object.Player;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 public class Game extends SurfaceView implements SurfaceHolder.Callback {
-    private final object.Player player;
-    private final object.Joystick joystick;
+    private final Player player;
+    private final Joystick joystick;
    // private object.Enemy enemy;
     private GameLoop gameLoop;
     private Context context;
-    private List<object.Enemy> enemyList = new ArrayList<object.Enemy>();
+    private List<Enemy> enemyList = new ArrayList<Enemy>();
 
     public Game(Context context) {
         super(context);
@@ -39,8 +44,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
         //initialize game objects
-        joystick = new object.Joystick(275, 750, 70, 40);
-        player = new object.Player(getContext(), 2*500, 500, 30);
+        joystick = new Joystick(275, 750, 70, 40);
+        player = new Player(getContext(), 2*500, 500, 30);
      //   enemy = new object.Enemy(getContext(), player, 4*500, 100, 30);
         setFocusable(true);
     }
@@ -92,7 +97,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         joystick.draw(canvas);
         player.draw(canvas);
-        for (object.Enemy enemy : enemyList) {
+        for (Enemy enemy : enemyList) {
             enemy.draw(canvas);
         }
     }
@@ -121,19 +126,19 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         player.update();
 
         // Spawn enemy if it is time to spawn new enemies
-        if(object.Enemy.readyToSpawn()){
-            enemyList.add(new object.Enemy(getContext(), player));
+        if(Enemy.readyToSpawn()){
+            enemyList.add(new Enemy(getContext(), player));
         }
 
         // update state of each enemy in list
-        for (object.Enemy enemy : enemyList) {
+        for (Enemy enemy : enemyList) {
             enemy.update();
         }
 
         //Iterate through enemyList and check for collision between each enemy and the player
-        Iterator<object.Enemy> iteratorEnemy = enemyList.iterator();
+        Iterator<Enemy> iteratorEnemy = enemyList.iterator();
         while (iteratorEnemy.hasNext()) {
-            if (object.Circle.isColliding(iteratorEnemy.next(), player)) {
+            if (Circle.isColliding(iteratorEnemy.next(), player)) {
                 //Remove enemy if it collides with player
                 iteratorEnemy.remove();
             }
