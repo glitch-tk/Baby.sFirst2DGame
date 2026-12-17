@@ -27,6 +27,22 @@ public class object {
             paint.setColor(color);
         }
 
+        /**
+         * isColliding checks if two circle objects are colliding based on their position and radii
+         * @param obj1
+         * @param obj2
+         * @return
+         */
+        public static boolean isColliding(Circle obj1, Circle obj2) {
+            double distance = getDistanceBetweenTwoObjects(obj1, obj2);
+            double distanceToCollision = obj1.getRadius() + obj2.getRadius();
+            return distance < distanceToCollision;
+        }
+
+        private double getRadius() {
+            return radius;
+        }
+
         public void draw(Canvas canvas) {
             canvas.drawCircle((float) positionX, (float) positionY,(float) radius, paint);
         }
@@ -41,12 +57,41 @@ public class object {
 
         private static final double SPEED_PIXELS_PER_SECOND = Player.SPEED_PIXELS_PER_SECOND - 50;
         private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
+        private static final double SPAWNS_PER_MINUTE = 20;
+        private static final double SPAWNS_PER_SECOND = SPAWNS_PER_MINUTE / 60.0;
+        private static final double UPDATES_PER_SPAWN = GameLoop.MAX_UPS / SPAWNS_PER_SECOND;
+        private static double updatesUntilNextSpawn = UPDATES_PER_SPAWN;
 
         private final Player player;
 
         public Enemy (Context context, Player player, double positionX, double positionY, double radius){
             super(ContextCompat.getColor(context,R.color.enemy), positionX, positionY, radius);
             this.player = player;
+        }
+
+        public Enemy(Context context, Player player) {
+            super(ContextCompat.getColor(context,R.color.enemy),
+                    Math.random()*1000,
+                    Math.random()*1000,
+                    30);
+            this.player = player;
+
+        }
+
+
+        /**
+         * readyToSpawn checks if a new enemy should spawn according to the decided number of spawns per minute
+         * (see SPAWNS_PER_MINUTE at top)
+         * @return
+         */
+        public static boolean readyToSpawn() {
+           if (updatesUntilNextSpawn<= 0) {
+               updatesUntilNextSpawn += UPDATES_PER_SPAWN;
+               return true;
+           } else {
+               updatesUntilNextSpawn --;
+               return false;
+           }
         }
 
         @Override
@@ -217,8 +262,6 @@ public class object {
      * Player is the main character of the game, which the user can control with a touch joystick.
      * The player class is an extension of a Circle which is an extension of a GameObject.
      */
-
-
     public static class Player extends Circle {
         public static final double SPEED_PIXELS_PER_SECOND = 420.420;
         private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
